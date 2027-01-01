@@ -1,0 +1,17 @@
+[
+  {
+    "id": "dns",
+    "expected_status": 48,
+    "log": "# SYNTHETIC DEMO \u2014 not production logs\njob_id=DEMO-1048\npolicy=UNIX_FS_DAILY\nclient=aix-demo-01.example.invalid\nmedia=media-demo-01\nstatus=48\nmessage=client host name could not be found\npolicy client: aix-demo-01.example.invalid\ncheck: getent hosts aix-demo-01.example.invalid\nresult: NAME_NOT_RESOLVED\nbpcd connection: not attempted\n"
+  },
+  {
+    "id": "socket",
+    "expected_status": 25,
+    "log": "# SYNTHETIC DEMO \u2014 not production logs\njob_id=DEMO-1025\npolicy=LINUX_FS_DAILY\nclient=linux-demo-02.example.invalid\nmedia=media-demo-02\nstatus=25\nmessage=cannot connect on socket\ncheck: hostname resolution\nresult: DNS_OK\ncheck: bpcd connectivity\nresult: CONNECTION_TIMEOUT\ncheck: server service status\nresult: NOT_COLLECTED\n"
+  },
+  {
+    "id": "space",
+    "expected_status": 129,
+    "log": "# SYNTHETIC DEMO \u2014 not production logs\njob_id=DEMO-1129\npolicy=DB_FULL_DAILY\nclient=db-demo-03.example.invalid\nstorage_unit=DISK_DEMO_POOL\nstatus=129\nmessage=Disk storage unit is full\ncheck: disk pool capacity\nresult: AVAILABLE_SPACE=0 GB\ncheck: storage write operation\nresult: NO_SPACE_LEFT\n"
+  }
+]

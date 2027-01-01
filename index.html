@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
+<meta name="description" content="Explore a browser-based NetBackup incident diagnostic prototype with synthetic scenarios and explainable rules.">
+<meta property="og:title" content="NetBackup AI Sentinel | Interactive diagnostic prototype">
+<meta property="og:description" content="From error code to probable cause. Explore three synthetic NetBackup incidents, evidence correlation, and recommended verification.">
+<title>NetBackup AI Sentinel | Diagnostic Prototype</title>
+<style>
+:root{--bg:#081522;--surface:#0c1d2c;--surface2:#102536;--line:#233a4b;--muted:#9cb2c1;--text:#f0f6f9;--cyan:#43d5ed;--green:#67dfb3;--amber:#f5b86c;--red:#f58d91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 0%,#143c50 0%,var(--bg) 48%);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100vh}button,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}a{color:var(--cyan)}.wrap{max-width:1460px;margin:auto;padding:30px 32px 24px}.header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:0 0 26px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px}.logo{display:grid;place-items:center;width:48px;height:48px;background:#143647;border:1px solid #357387;border-radius:14px;color:var(--cyan);font-weight:850;letter-spacing:-.07em;font-size:22px}.brand h1{margin:0;font-size:26px;letter-spacing:-.045em;line-height:1.15}.brand h1 span{color:var(--cyan)}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.chip{border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--muted);font-size:12px;white-space:nowrap;background:#102a36}.chip strong{color:var(--green);font-weight:600}.lead{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:24px 0 20px}.lead h2{font-size:30px;line-height:1.2;margin:0 0 5px;letter-spacing:-.04em;font-weight:640}.lead p{margin:0;color:var(--muted)}.steps{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;white-space:nowrap}.steps b{color:var(--cyan);font-weight:650}.grid{display:grid;grid-template-columns:minmax(260px,0.85fr) minmax(365px,1.2fr) minmax(360px,1.25fr);gap:16px;align-items:start}.panel{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;box-shadow:0 15px 44px #0003}.panel h3{margin:0 0 12px;font-size:16px;font-weight:650;letter-spacing:-.01em}.panel .desc{font-size:14px;color:var(--muted);margin:-5px 0 14px}.scenario{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:11px;color:var(--text);padding:13px;margin-bottom:10px;transition:border-color .15s,background .15s}.scenario:hover,.scenario.selected{border-color:var(--cyan);background:#123242}.scenario .top{display:flex;align-items:center;justify-content:space-between;gap:8px}.code{font-weight:750;color:var(--cyan);font-size:17px;font-variant-numeric:tabular-nums}.critical{color:var(--amber);font-size:11px;letter-spacing:.04em;text-transform:uppercase}.scenario h4{font-size:14px;margin:6px 0 2px}.scenario p{font-size:13px;color:var(--muted);margin:0}.separator{height:1px;background:var(--line);margin:14px 0}.micro{color:var(--muted);font-size:12px}.inputhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.textbtn{background:none;border:0;color:var(--cyan);padding:4px;font-size:12px}.terminal{display:flex;flex-direction:column;border:1px solid #2b485a;border-radius:11px;background:#060f19;overflow:hidden}.termhead{display:flex;align-items:center;gap:5px;padding:10px 12px;border-bottom:1px solid #243947;color:var(--muted);font-size:12px}.termhead i{width:7px;height:7px;border-radius:50%;background:#466678}.termhead i:first-child{background:var(--red)}.termhead i:nth-child(2){background:var(--amber)}.termhead i:nth-child(3){background:var(--green)}.termhead span{margin-left:6px}textarea{resize:vertical;width:100%;min-height:326px;padding:13px;background:none;color:#cfe5ef;border:0;outline:none;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea:focus{outline:none}.btn{border:none;border-radius:10px;background:var(--cyan);color:#071e2a;font-weight:750;padding:11px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px}.btn:hover{background:#91e9f5}.run{width:100%;margin:15px 0 6px}.secondary{border:1px solid var(--line);background:#123242;color:var(--text);font-weight:600}.secondary:hover{background:#1a4256}.status{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px;min-height:20px}.dot{width:8px;height:8px;border-radius:100%;background:var(--green)}.resulthead{display:flex;justify-content:space-between;align-items:center;gap:8px}.resulthead h3{margin:0}.tag{border:1px solid #386276;background:#102f40;color:var(--cyan);font-size:11px;padding:4px 8px;border-radius:6px;white-space:nowrap}.finding{margin-top:13px;border-radius:12px;border:1px solid #345264;background:#0a1c2b;padding:15px}.finding .kicker{color:var(--green);font-size:11px;letter-spacing:.07em;font-weight:700;text-transform:uppercase;margin:0}.finding h4{margin:5px 0 7px;font-size:22px;line-height:1.25;letter-spacing:-.035em}.finding p{margin:0;color:var(--muted);font-size:13px}.section{margin-top:18px}.section h4{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px}.evidence{padding:9px 0;display:flex;gap:10px;border-bottom:1px solid var(--line);font-size:13px;align-items:start}.check{color:var(--green);font-weight:bold;flex:0 0 17px}.evidence em{display:block;font-style:normal;font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;margin:3px 0 2px}.actions{margin:0;padding-left:20px;color:var(--text);font-size:14px}.actions li{margin:0 0 7px}.command{background:#07121c;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:11px/1.6 ui-monospace,Consolas,monospace;color:#c7e4ef;overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0}.control{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.source{font-size:12px;margin-top:12px}.footer{padding:24px 0 2px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;align-items:center}.empty{padding:63px 15px;text-align:center;color:var(--muted);border:1px dashed #36566b;border-radius:12px;margin:17px 0 0}.empty b{font-size:18px;display:block;color:var(--text);margin-bottom:6px}.warn{border-color:#775540}.warn .kicker{color:var(--amber)}.running{animation:pulse .75s infinite alternate}@keyframes pulse{to{opacity:.56}}
+@media(max-width:1100px){.grid{grid-template-columns:260px 1fr}.resultpanel{grid-column:1/-1}.lead{align-items:start}.steps{display:none}}@media(max-width:650px){.wrap{padding:19px 14px}.header{align-items:flex-start}.brand h1{font-size:21px}.brand p{font-size:11px}.logo{width:39px;height:39px;border-radius:10px}.chip{font-size:10px;padding:6px 8px}.lead h2{font-size:24px}.grid{display:flex;flex-direction:column}.panel{width:100%}.scenario{margin-bottom:8px}.footer{flex-direction:column;align-items:start}.terminal textarea{min-height:250px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand"><div class="logo">S</div><div><h1>NetBackup <span>AI Sentinel</span></h1><p>Incident correlation and diagnostic assistance</p></div></div>
+    <div class="chip"><strong>●</strong> Browser-only prototype</div>
+  </header>
+  <div class="lead"><div><h2>From error code to probable cause.</h2><p>Select a scenario or enter synthetic diagnostic logs, then correlate the evidence.</p></div><div class="steps"><b>Collect</b> → <b>Correlate</b> → <b>Recommend</b> → Human validation</div></div>
+  <main class="grid">
+    <section class="panel">
+      <h3>Demo incidents</h3><p class="desc">Three illustrative backup failures</p>
+      <button class="scenario selected" data-case="dns"><div class="top"><span class="code">STATUS 48</span><span class="critical">Name resolution</span></div><h4>Client hostname not found</h4><p>Policy · Hostname · DNS</p></button>
+      <button class="scenario" data-case="socket"><div class="top"><span class="code">STATUS 25</span><span class="critical">Connectivity</span></div><h4>Connection timed out</h4><p>Network · Service · PBX</p></button>
+      <button class="scenario" data-case="space"><div class="top"><span class="code">STATUS 129</span><span class="critical">Capacity</span></div><h4>Disk storage unit full</h4><p>Disk pool · Available space</p></button>
+      <div class="separator"></div><div class="micro"><strong>Demonstration scope</strong><br>This independent prototype uses fictitious infrastructure and explainable correlation rules. No live NetBackup connection or LLM is configured. Input is processed in your browser.</div>
+    </section>
+    <section class="panel">
+      <div class="inputhead"><h3>Diagnostic evidence</h3><button class="textbtn" id="restore">Restore sample</button></div>
+      <p class="desc">Editable synthetic log input — do not paste production secrets or personal data.</p>
+      <div class="terminal"><div class="termhead"><i></i><i></i><i></i><span>evidence.log</span></div><textarea id="logs" spellcheck="false" aria-label="Diagnostic evidence log"></textarea></div>
+      <button class="btn run" id="analyze">Run correlation</button>
+      <div class="status" id="runstate"><span class="dot"></span> Ready · Read-only analysis</div>
+    </section>
+    <section class="panel resultpanel">
+      <div class="resulthead"><h3>Diagnostic result</h3><span class="tag" id="resultTag">AWAITING INPUT</span></div>
+      <div id="result" aria-live="polite"><div class="empty"><b>Ready to diagnose</b>Run correlation to reveal matching evidence, a probable cause and recommended verifications.</div></div>
+    </section>
+  </main>
+  <footer class="footer"><span>Zakaria Benghezal · Data Protection &amp; AIOps</span><span>Synthetic scenarios only. No logs are uploaded and no commands are executed.</span></footer>
+</div>
+<script>
+'use strict';
+const scenarios={
+dns:`# SYNTHETIC DEMO — not production logs
+job_id=DEMO-1048
+policy=UNIX_FS_DAILY
+client=aix-demo-01.example.invalid
+media=media-demo-01
+status=48
+message=client host name could not be found
+policy client: aix-demo-01.example.invalid
+check: getent hosts aix-demo-01.example.invalid
+result: NAME_NOT_RESOLVED
+bpcd connection: not attempted
+`,
+socket:`# SYNTHETIC DEMO — not production logs
+job_id=DEMO-1025
+policy=LINUX_FS_DAILY
+client=linux-demo-02.example.invalid
+media=media-demo-02
+status=25
+message=cannot connect on socket
+check: hostname resolution
+result: DNS_OK
+check: bpcd connectivity
+result: CONNECTION_TIMEOUT
+check: server service status
+result: NOT_COLLECTED
+`,
+space:`# SYNTHETIC DEMO — not production logs
+job_id=DEMO-1129
+policy=DB_FULL_DAILY
+client=db-demo-03.example.invalid
+storage_unit=DISK_DEMO_POOL
+status=129
+message=Disk storage unit is full
+check: disk pool capacity
+result: AVAILABLE_SPACE=0 GB
+check: storage write operation
+result: NO_SPACE_LEFT
+`};
+const rules=[
+{code:48,name:"Client name resolution failure",signals:[
+  {re:/\bstatus\s*[:=]\s*48\b|client host\s*name could not be found/i,label:"Status 48 detected"},
+  {re:/NAME_NOT_RESOLVED|host not found|name or service not known|temporary failure in name resolution/i,label:"Name-resolution check failed"}],
+ summary:"A name-resolution issue is a likely hypothesis. Validate the client identity and name-service configuration before retrying the backup.",
+ steps:["Compare the client name in the backup policy with the configured client identity.","Verify forward and reverse resolution on the Primary and relevant Media Server.","Review DNS and hosts-file entries; validate the fix before retrying."],
+ commands:["getent hosts <client_fqdn>","/usr/openv/netbackup/bin/bpclntcmd -hn <client_fqdn>","/usr/openv/netbackup/bin/admincmd/bppllist <policy> -L"],
+ source:"https://www.veritas.com/content/support/en_US/doc/44037985-170122597-0/v15097584-170122597"},
+{code:25,name:"Connection timeout — investigate path or service",signals:[
+ {re:/\bstatus\s*[:=]\s*25\b|cannot connect on socket/i,label:"Status 25 detected"},
+ {re:/CONNECTION_TIMEOUT|connection timed out/i,label:"Connection check timed out"},
+ {re:/DNS_OK/i,label:"Forward name-resolution check succeeded"}],
+ summary:"The evidence suggests a connection failure or timeout. Verify name resolution, network reachability and NetBackup services to isolate the failing path; the exact root cause is not yet proven.",
+ steps:["Check name resolution in both directions, not only from one host.","Check reachability and required NetBackup services on the involved hosts.","Correlate the failing path with the bpcd, PBX and relevant process logs. Preserve the evidence before any service restart."],
+ commands:["/usr/openv/netbackup/bin/admincmd/bptestbpcd -client <client_fqdn> -verbose","/usr/openv/netbackup/bin/bpps -x","getent hosts <client_fqdn>"],
+ source:"https://www.veritas.com/content/support/en_US/doc/44037985-133388485-0/v15097174-133388485"},
+{code:129,name:"Storage capacity exhausted",signals:[
+ {re:/\bstatus\s*[:=]\s*129\b|disk storage unit is full/i,label:"Status 129 detected"},
+ {re:/AVAILABLE_SPACE\s*[:=]\s*0(?:\.0+)?\s*(?:GB|MB|TB|GiB|MiB|TiB)\b/i,label:"Available space reported as zero"},
+ {re:/NO_SPACE_LEFT|no space left on device/i,label:"Write failure reports insufficient space"}],
+ summary:"A storage capacity issue is a likely hypothesis. Verify the affected storage unit and underlying disk pool before authorizing a cleanup or changing backup routing.",
+ steps:["Identify the affected storage unit and disk pool.","Validate usable capacity, retention and other active jobs on the underlying storage.","Escalate capacity remediation or rerouting for approval; do not delete images automatically."],
+ commands:["/usr/openv/netbackup/bin/admincmd/bpstulist -L","/usr/openv/netbackup/bin/admincmd/nbdevquery -listdp -U","df -h  # local disk only; check storage appliance separately"],
+ source:"https://origin-www.veritas.com/content/support/en_US/doc/44037985-138900706-0/v15098829-138900706"}
+];
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let active="dns",lastReport="";
+function choose(key){active=key;$("logs").value=scenarios[key];document.querySelectorAll(".scenario").forEach(b=>b.classList.toggle("selected",b.dataset.case===key));$("resultTag").textContent="AWAITING INPUT";$("result").innerHTML='<div class="empty"><b>Ready to diagnose</b>Run correlation to reveal matching evidence, a probable cause and recommended verifications.</div>';$("runstate").innerHTML='<span class="dot"></span> Ready · Read-only analysis';lastReport="";}
+// Correlate explicit signals. DNS_OK is context, not evidence of a failure.
+function evaluate(logs){
+ const lines=logs.split(/\r?\n/);
+ return rules.map(rule=>({...rule,matches:rule.signals.map(s=>({label:s.label,line:lines.find(l=>s.re.test(l))})).filter(s=>s.line)}))
+  .filter(r=>r.matches.some(m=>m.label!=="Forward name-resolution check succeeded"))
+  .sort((a,b)=>b.matches.length-a.matches.length);
+}
+function render(){
+ const log=$("logs").value;const candidates=evaluate(log);const r=candidates[0];const ambiguous=candidates.length>1;
+ if(!r || ambiguous){$("resultTag").textContent="REVIEW REQUIRED";$("result").innerHTML='<div class="finding warn"><p class="kicker">Insufficient or conflicting evidence</p><h4>No single cause established</h4><p>'+(!r?'No supported rule matched.':'Multiple rules matched. Separate incidents or collect more targeted evidence.')+' Add the NetBackup status, job details, and relevant verification outputs.</p></div><div class="section"><h4>Next steps</h4><ol class="actions"><li>Identify the failed job and exact status code.</li><li>Collect logs and relevant connectivity or storage checks.</li><li>Repeat correlation with evidence from one incident.</li></ol></div>';lastReport="No single probable cause. Collect additional evidence.";return}
+ const support=r.matches.filter(m=>m.label!=="Forward name-resolution check succeeded").length>1;const status=support?"Corroborated failure signals":"Single failure signal • needs corroboration";
+ const warning=!support;
+ const title=r.name;
+ $("resultTag").textContent=warning?"REVIEW REQUIRED":"MATCH FOUND";
+ $("result").innerHTML='<div class="finding '+(warning?'warn':'')+'"><p class="kicker">'+escapeHTML(status)+'</p><h4>'+escapeHTML(title)+'</h4><p>'+escapeHTML(!support?'Only one failure signal was found. Collect more evidence before treating this hypothesis as the root cause. '+r.summary:r.summary)+(candidates.length>1?' Other rules also matched; isolate individual incidents before acting.':'')+'</p></div><div class="section"><h4>Matched evidence · '+r.matches.length+'</h4>'+r.matches.map(m=>'<div class="evidence"><span class="check">✓</span><div>'+escapeHTML(m.label)+'<em>'+escapeHTML(m.line)+'</em></div></div>').join('')+'</div><div class="section"><h4>Recommended verification</h4><ol class="actions">'+r.steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join('')+'</ol><div class="command">'+escapeHTML(r.commands.join("\n"))+'</div></div><div class="source"><a href="'+r.source+'" target="_blank" rel="noopener">NetBackup status-code reference</a> · Review against installed version.</div><div class="control"><button class="btn secondary" id="copy">Copy report</button><button class="btn secondary" id="download">Download report</button></div>';
+ lastReport="NETBACKUP AI SENTINEL v0.1 — DEMONSTRATION\nSynthetic data / explainable rules / human validation required\n\nSTATUS: "+r.code+"\nHYPOTHESIS: "+title+"\nSUPPORT: "+status+"\n\n"+r.summary+"\n\nMATCHED EVIDENCE\n"+r.matches.map(m=>m.label+"\n  "+m.line).join("\n")+"\n\nRECOMMENDED VERIFICATIONS\n"+r.steps.map((s,i)=>(i+1)+". "+s).join("\n")+"\n\nREAD-ONLY EXAMPLES (replace placeholders)\n"+r.commands.join("\n")+"\n\nREFERENCE\n"+r.source;
+ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);$("copy").textContent="Copied"}catch{const t=document.createElement("textarea");t.value=lastReport;document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();$("copy").textContent=ok?"Copied":"Use download"}};
+ $("download").onclick=()=>{const a=document.createElement("a");const u=URL.createObjectURL(new Blob([lastReport],{type:"text/plain;charset=utf-8"}));a.href=u;a.download="AI_Sentinel_Diagnostic_Report.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+}
+document.querySelectorAll(".scenario").forEach(b=>b.onclick=()=>choose(b.dataset.case));$("restore").onclick=()=>choose(active);
+$("logs").addEventListener("input",()=>{$("resultTag").textContent="INPUT CHANGED";$("result").innerHTML='<div class="empty"><b>Evidence changed</b>Run correlation again to update the analysis.</div>';lastReport="";});
+$("analyze").onclick=()=>{if(!$("logs").value.trim()){$("runstate").textContent="Paste diagnostic evidence or select a sample.";return}$("analyze").disabled=true;$("runstate").textContent="Correlating evidence…";$("resultTag").textContent="ANALYZING";$("result").classList.add("running");setTimeout(()=>{render();$("result").classList.remove("running");$("analyze").disabled=false;$("runstate").innerHTML='<span class="dot"></span> Correlation complete · No action executed'},350)};
+choose("dns");
+</script>
+</body>
+</html>
